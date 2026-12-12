@@ -22,6 +22,7 @@ and the test calibratable. It is also the main limitation: nothing here is a cla
 ## Quick start
 
 ```bash
+git clone https://github.com/Erbarak/project_ml2.git && cd project_ml2
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 make all            # export data/, stages 1-4, then the PDFs  (~6 min on 2 CPU cores)
@@ -103,7 +104,7 @@ Keep the failed model and the input window for analysis; do not delete them.
 | `make all` (stages 1-4, report) | run end to end; all numbers in the PDFs come from the produced JSON files |
 | `pytest` | **32 passed** (including the 3 FastAPI tests), Python 3.10, Windows |
 | `docker build` and the container smoke test | **not executed** (no Docker daemon was available); the Dockerfile and the CI job are written but untested |
-| `ruff check .` | run locally; clean for `src/`, `api/`, `tests/`, `scripts/` |
+| `ruff check .` | run locally; all checks passed (code, tests, scripts and notebooks) |
 | GitHub Actions (`ruff`, `pytest`, build) | **not executed** (needs a push) |
 | MLflow | `requirements.txt` lists it; `tracking.py` uses it when installed and otherwise appends to `mlruns_local/runs.jsonl` (the fallback is what ran) |
 | UMAP | not installed; PCA + t-SNE meet the "two methods" requirement; adding `umap-learn` is a small extension |

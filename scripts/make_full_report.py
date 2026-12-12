@@ -7,8 +7,8 @@ Every number is read from reports/results/*.json (written by the stage scripts),
 away from the code. Screenshots are read from reports/screenshots/; a missing screenshot is shown as a framed
 placeholder that says what to capture.
 
-Set REPO_URL to the GitHub address before building, e.g.
-    $env:REPO_URL = "https://github.com/<user>/almaty-hidden-districts"   (PowerShell)
+The repository link defaults to the project repo; override with REPO_URL, e.g.
+    $env:REPO_URL = "https://github.com/<user>/<repo>"   (PowerShell)
 """
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ OUT_PDF = REPORTS / "full_report.pdf"
 STUDENT = "Омирзак Ербарақ Заирбекұлы"
 COURSE = "Machine Learning II (SFT6540-78-Lab)"
 INSTRUCTOR = "Kaussylkhanova A.T."
-REPO_URL = os.environ.get("REPO_URL", "").strip()
+REPO_URL = os.environ.get("REPO_URL", "https://github.com/Erbarak/project_ml2").strip()
 
 
 def load(name):
