@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+venv/
+
+# tool caches
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# MLflow server store (the JSONL fallback in mlruns_local/ IS committed: it is the tracking evidence)
+mlruns/
+
+# build intermediates and superseded outputs
+reports/full_report.html
+reports/report.pdf
+
+# local / OS / secrets
+.env
+*.log
+.claude/
+.DS_Store
+Thumbs.db
