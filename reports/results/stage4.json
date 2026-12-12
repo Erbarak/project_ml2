@@ -1,0 +1,297 @@
+{
+  "reference_days": [
+    0,
+    56
+  ],
+  "lane_opens_day": 56,
+  "n_null": 200,
+  "n_rep": 30,
+  "psi_alert": 0.2,
+  "ks_alpha": 0.01,
+  "features": [
+    "morning_share",
+    "evening_share",
+    "midday_share",
+    "night_share",
+    "early_share",
+    "flatness"
+  ],
+  "null_8w": {
+    "false_alarm_rate_fixed_rule": 0.0,
+    "psi_p99_by_feature": {
+      "morning_share": 0.023847890853890073,
+      "evening_share": 0.07806935449722402,
+      "midday_share": 0.05860226278018617,
+      "night_share": 0.029304659430492166,
+      "early_share": 0.05912571177532804,
+      "flatness": 0.02668164850932959
+    },
+    "max_psi_mean": 0.029993308969917302,
+    "false_alarm_rate_calibrated": 0.06
+  },
+  "grid": {
+    "0.05|0.15": {
+      "fraction": 0.05,
+      "effect": 0.15,
+      "n_zones": 8,
+      "detect_fixed_rule": 0.0,
+      "detect_calibrated": 0.16666666666666666,
+      "max_psi_mean": 0.033516663315350685,
+      "type_change_rate_affected": 0.03333333333333333,
+      "type_change_rate_unaffected": 0.015981735159817347,
+      "psi_by_feature": {
+        "morning_share": 0.007935808149129444,
+        "evening_share": 0.024200167164019157,
+        "midday_share": 0.014235678160860516,
+        "night_share": 0.007027839609322848,
+        "early_share": 0.013016244704572015,
+        "flatness": 0.007613833472256621
+      }
+    },
+    "0.05|0.3": {
+      "fraction": 0.05,
+      "effect": 0.3,
+      "n_zones": 8,
+      "detect_fixed_rule": 0.0,
+      "detect_calibrated": 0.1,
+      "max_psi_mean": 0.029835188947739455,
+      "type_change_rate_affected": 0.125,
+      "type_change_rate_unaffected": 0.01278538812785388,
+      "psi_by_feature": {
+        "morning_share": 0.007521157829883483,
+        "evening_share": 0.02740122563061114,
+        "midday_share": 0.01019602447862083,
+        "night_share": 0.008867841094803987,
+        "early_share": 0.00692499237476753,
+        "flatness": 0.007760670762759955
+      }
+    },
+    "0.05|0.5": {
+      "fraction": 0.05,
+      "effect": 0.5,
+      "n_zones": 8,
+      "detect_fixed_rule": 0.0,
+      "detect_calibrated": 0.26666666666666666,
+      "max_psi_mean": 0.04043843398439392,
+      "type_change_rate_affected": 0.25,
+      "type_change_rate_unaffected": 0.010730593607305935,
+      "psi_by_feature": {
+        "morning_share": 0.012538870197993072,
+        "evening_share": 0.030060511145177795,
+        "midday_share": 0.013411374451553342,
+        "night_share": 0.007948675168600065,
+        "early_share": 0.01847816637648471,
+        "flatness": 0.01022210355950314
+      }
+    },
+    "0.1|0.15": {
+      "fraction": 0.1,
+      "effect": 0.15,
+      "n_zones": 15,
+      "detect_fixed_rule": 0.0,
+      "detect_calibrated": 0.13333333333333333,
+      "max_psi_mean": 0.03420469334696027,
+      "type_change_rate_affected": 0.011111111111111112,
+      "type_change_rate_unaffected": 0.01342925659472422,
+      "psi_by_feature": {
+        "morning_share": 0.005463100455451991,
+        "evening_share": 0.025911466260848046,
+        "midday_share": 0.017594180812817065,
+        "night_share": 0.0070194395275796646,
+        "early_share": 0.012894639986616068,
+        "flatness": 0.010879286923744362
+      }
+    },
+    "0.1|0.3": {
+      "fraction": 0.1,
+      "effect": 0.3,
+      "n_zones": 15,
+      "detect_fixed_rule": 0.0,
+      "detect_calibrated": 0.2,
+      "max_psi_mean": 0.04471909984674725,
+      "type_change_rate_affected": 0.20000000000000007,
+      "type_change_rate_unaffected": 0.011750599520383693,
+      "psi_by_feature": {
+        "morning_share": 0.013204537989211916,
+        "evening_share": 0.04181833206432308,
+        "midday_share": 0.02240964193419259,
+        "night_share": 0.008564528119381649,
+        "early_share": 0.009747240023056337,
+        "flatness": 0.010690579128866824
+      }
+    },
+    "0.1|0.5": {
+      "fraction": 0.1,
+      "effect": 0.5,
+      "n_zones": 15,
+      "detect_fixed_rule": 0.0,
+      "detect_calibrated": 0.7333333333333333,
+      "max_psi_mean": 0.05083120064355875,
+      "type_change_rate_affected": 0.46888888888888897,
+      "type_change_rate_unaffected": 0.011270983213429255,
+      "psi_by_feature": {
+        "morning_share": 0.027689688988061286,
+        "evening_share": 0.04727340440628472,
+        "midday_share": 0.02132004452752217,
+        "night_share": 0.008459998878540683,
+        "early_share": 0.01639957217573997,
+        "flatness": 0.0076545863346439815
+      }
+    },
+    "0.2|0.15": {
+      "fraction": 0.2,
+      "effect": 0.15,
+      "n_zones": 31,
+      "detect_fixed_rule": 0.0,
+      "detect_calibrated": 0.26666666666666666,
+      "max_psi_mean": 0.048329518869249424,
+      "type_change_rate_affected": 0.15698924731182792,
+      "type_change_rate_unaffected": 0.007046070460704606,
+      "psi_by_feature": {
+        "morning_share": 0.012372611009969938,
+        "evening_share": 0.04584477309857619,
+        "midday_share": 0.017924817640114613,
+        "night_share": 0.009408052277590865,
+        "early_share": 0.008978877612981623,
+        "flatness": 0.014481473965262538
+      }
+    },
+    "0.2|0.3": {
+      "fraction": 0.2,
+      "effect": 0.3,
+      "n_zones": 31,
+      "detect_fixed_rule": 0.0,
+      "detect_calibrated": 1.0,
+      "max_psi_mean": 0.10554188233746847,
+      "type_change_rate_affected": 0.36129032258064514,
+      "type_change_rate_unaffected": 0.007046070460704606,
+      "psi_by_feature": {
+        "morning_share": 0.03363697361262068,
+        "evening_share": 0.10499197129309769,
+        "midday_share": 0.031440238560478125,
+        "night_share": 0.01451833905194996,
+        "early_share": 0.02625414352938141,
+        "flatness": 0.02725081540924919
+      }
+    },
+    "0.2|0.5": {
+      "fraction": 0.2,
+      "effect": 0.5,
+      "n_zones": 31,
+      "detect_fixed_rule": 0.03333333333333333,
+      "detect_calibrated": 1.0,
+      "max_psi_mean": 0.12087097260976618,
+      "type_change_rate_affected": 0.49032258064516127,
+      "type_change_rate_unaffected": 0.0054200542005420045,
+      "psi_by_feature": {
+        "morning_share": 0.10322117407632461,
+        "evening_share": 0.10983053017844167,
+        "midday_share": 0.06886597779414413,
+        "night_share": 0.0221192016816315,
+        "early_share": 0.04254305003053691,
+        "flatness": 0.01656591504355919
+      }
+    },
+    "0.4|0.15": {
+      "fraction": 0.4,
+      "effect": 0.15,
+      "n_zones": 62,
+      "detect_fixed_rule": 0.2,
+      "detect_calibrated": 1.0,
+      "max_psi_mean": 0.15077248309920102,
+      "type_change_rate_affected": 0.10537634408602149,
+      "type_change_rate_unaffected": 0.0057971014492753615,
+      "psi_by_feature": {
+        "morning_share": 0.038479385776122955,
+        "evening_share": 0.15077248309920102,
+        "midday_share": 0.053590282581696826,
+        "night_share": 0.011624814246586348,
+        "early_share": 0.03524880991309194,
+        "flatness": 0.026592372182567523
+      }
+    },
+    "0.4|0.3": {
+      "fraction": 0.4,
+      "effect": 0.3,
+      "n_zones": 62,
+      "detect_fixed_rule": 1.0,
+      "detect_calibrated": 1.0,
+      "max_psi_mean": 0.3704061848813388,
+      "type_change_rate_affected": 0.32096774193548383,
+      "type_change_rate_unaffected": 0.007246376811594201,
+      "psi_by_feature": {
+        "morning_share": 0.11734244106188628,
+        "evening_share": 0.3704061848813388,
+        "midday_share": 0.12850667527959858,
+        "night_share": 0.04089337119363068,
+        "early_share": 0.09894850456944229,
+        "flatness": 0.06914136587566524
+      }
+    },
+    "0.4|0.5": {
+      "fraction": 0.4,
+      "effect": 0.5,
+      "n_zones": 62,
+      "detect_fixed_rule": 1.0,
+      "detect_calibrated": 1.0,
+      "max_psi_mean": 0.403402401847976,
+      "type_change_rate_affected": 0.4989247311827957,
+      "type_change_rate_unaffected": 0.007608695652173912,
+      "psi_by_feature": {
+        "morning_share": 0.3295049707262373,
+        "evening_share": 0.4031710336980099,
+        "midday_share": 0.2549442456719746,
+        "night_share": 0.07170177099714277,
+        "early_share": 0.133179466272397,
+        "flatness": 0.08688083306519315
+      }
+    }
+  },
+  "example_20pct_30effect": {
+    "fraction": 0.2,
+    "effect": 0.3,
+    "n_zones": 31,
+    "detect_fixed_rule": 0.0,
+    "detect_calibrated": 1.0,
+    "max_psi_mean": 0.10554188233746847,
+    "type_change_rate_affected": 0.36129032258064514,
+    "type_change_rate_unaffected": 0.007046070460704606,
+    "psi_by_feature": {
+      "morning_share": 0.03363697361262068,
+      "evening_share": 0.10499197129309769,
+      "midday_share": 0.031440238560478125,
+      "night_share": 0.01451833905194996,
+      "early_share": 0.02625414352938141,
+      "flatness": 0.02725081540924919
+    }
+  },
+  "detection_vs_weeks": {
+    "1": {
+      "detection_rate": 0.4,
+      "false_alarm_rate": 0.1,
+      "psi_threshold_max": 0.309845028345037
+    },
+    "2": {
+      "detection_rate": 0.6,
+      "false_alarm_rate": 0.19,
+      "psi_threshold_max": 0.15339258998457744
+    },
+    "4": {
+      "detection_rate": 0.5,
+      "false_alarm_rate": 0.11,
+      "psi_threshold_max": 0.11099280490158614
+    },
+    "8": {
+      "detection_rate": 0.9,
+      "false_alarm_rate": 0.09,
+      "psi_threshold_max": 0.08879013352326147
+    }
+  },
+  "headline": {
+    "scenario": "20% of zones on the corridor lose 30% of peak-hour demand",
+    "detect_rate_calibrated": 1.0,
+    "detect_rate_fixed_rule": 0.0,
+    "affected_zones_changing_type": 0.36129032258064514,
+    "unaffected_zones_changing_type": 0.007046070460704606
+  }
+}

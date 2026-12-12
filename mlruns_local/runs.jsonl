@@ -1,0 +1,4 @@
+{"time": "2026-12-05T10:53:01", "run": "stage1", "params": {"script": "run_stage1.py"}, "metrics": {"k": 5.0, "silhouette": 0.4367166320176359, "stability_ari": 0.8767093816660401}}
+{"time": "2026-12-05T10:55:33", "run": "stage2", "params": {"script": "run_stage2.py"}, "metrics": {"beta_star": 0.1, "cgan_mmd2": 0.02729423176198158, "tstr_macro_f1_real": 0.5483195794416511}}
+{"time": "2026-12-05T10:56:40", "run": "stage3", "params": {"script": "run_stage3.py"}, "metrics": {"wape_gap": 0.026229632900557416, "overall_wape": 0.221806304661666}}
+{"time": "2026-12-05T10:57:53", "run": "stage4", "params": {"script": "run_stage4.py"}, "metrics": {"detect_calibrated": 1.0, "null_false_alarm": 0.06}}
