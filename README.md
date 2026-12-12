@@ -103,9 +103,9 @@ Keep the failed model and the input window for analysis; do not delete them.
 |---|---|
 | `make all` (stages 1-4, report) | run end to end; all numbers in the PDFs come from the produced JSON files |
 | `pytest` | **33 passed** (including the 3 FastAPI tests), Python 3.10 on Windows and Python 3.12 on Ubuntu in GitHub Actions |
-| `docker build` and the container smoke test | **not executed** (no Docker daemon was available); the Dockerfile and the CI job are written but untested |
+| `docker build` and the container smoke test | **passed in GitHub Actions** (the first run found a start-up bug in the container, fixed in `c3c4f28`); not run locally (no Docker daemon) |
 | `ruff check .` | run locally; all checks passed (code, tests, scripts and notebooks) |
-| GitHub Actions (`ruff`, `pytest`, build) | **not executed** (needs a push) |
+| GitHub Actions (`ruff`, `pytest`, build) | **all three jobs pass** on `main` |
 | MLflow | `requirements.txt` lists it; `tracking.py` uses it when installed and otherwise appends to `mlruns_local/runs.jsonl` (the fallback is what ran) |
 | UMAP | not installed; PCA + t-SNE meet the "two methods" requirement; adding `umap-learn` is a small extension |
 

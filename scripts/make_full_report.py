@@ -103,6 +103,8 @@ def shot(fname, title, how):
     if p.exists():
         return (f'<figure class="shot"><img src="screenshots/{esc(fname)}" alt="{esc(title)}">'
                 f'<figcaption><b>Screenshot.</b> {title}</figcaption></figure>')
+    if not os.environ.get("SHOW_PLACEHOLDERS"):
+        return ""  # final build: a screenshot that was not taken is simply left out
     return (f'<div class="shot-missing"><div class="sm-t">Screenshot: {title}</div>'
             f'<div class="sm-h">How: {how}</div><div class="sm-f">file: reports/screenshots/{esc(fname)}</div></div>')
 
@@ -695,7 +697,7 @@ def s6():
         "test_fairness.py": "perfect forecast has zero error; gap sign and bootstrap CI; no future leakage in features",
         "test_gen_metrics.py": "MMD separates distributions; a collapsed generator is detected; privacy check catches memorisation",
         "test_nn.py": "MLP and VAE gradients match finite differences; VAE training reduces the loss",
-        "test_serving.py": "probabilities form a distribution; centroids map to their own type; invalid profiles rejected; far-away profile flagged",
+        "test_serving.py": "probabilities form a distribution; centroids map to their own type; invalid profiles rejected; far-away profile flagged; the package imports on a read-only file system (container)",
         "test_synth.py": "generator is deterministic; shapes valid; rare days exist and do not overlap; poorer zones observed less; bus lane thins only peaks",
     }
     total = 0
@@ -762,11 +764,12 @@ The model path is configurable through <code>MODEL_PATH</code>.</p>
 {table(["Job", "Steps", "Depends on"], [
     ["lint", "set up Python 3.12 → <code>pip install ruff</code> → <code>ruff check .</code>", "—"],
     ["test", "set up Python 3.12 → <code>pip install -r requirements.txt</code> → <code>pytest</code>", "—"],
-    ["build", "<code>docker build</code> → run the container → poll <code>/health</code> until it answers (smoke test)", "lint, test"],
+    ["build", "<code>docker build</code> → run the container → poll <code>/health</code>, then call <code>/predict</code> (smoke test; container logs printed on failure)", "lint, test"],
 ], "CI workflow <code>.github/workflows/ci.yml</code>, triggered on every push to <code>main</code> and on pull requests.")}
 <p><b>What CI checks and what it misses.</b> It checks code style, unit and gradient tests, that the image builds and that the service starts.
 It does <i>not</i> check the statistical quality of a newly trained model, drift in live data, fairness regressions or problems in the data
 pipeline; these belong to monitoring (6.7) and to the release checks of the rollback plan (6.8).</p>
+<p><b>What the first CI run found.</b> The first push passed <i>lint</i> and <i>test</i>, but the <i>build</i> job failed: the container exited at start-up because <code>config.py</code> created the <code>reports/</code> and <code>data/</code> folders on import, and the image runs as a non-root user without write access to <code>/app</code>. Locally and in the test job those folders are writable, so only the container showed the bug. The fix (commit <code>c3c4f28</code>) lets directory creation tolerate a read-only file system, adds a regression test, and makes the smoke test also call <code>/predict</code> and print the container logs on failure. The second run passed all three jobs (screenshot below). Catching this class of error is exactly what the build stage is for.</p>
 {shot("13_github_actions.png", "GitHub Actions: lint, test and build jobs passed (green)", "after pushing, open the Actions tab of the repository and capture the successful run")}
 <h3>6.6 Experiment tracking</h3>
 <p><code>src/almaty/tracking.py</code> logs the parameters and headline metrics of every stage run. If MLflow is installed it writes to an
@@ -981,7 +984,7 @@ def s11():
         ("k is defensible, not unique.", f"Silhouette and BIC disagree, and K-means vs GMM agree only at ARI {f(S1['methods_agreement_ari']['kmeans_vs_gmm'], 2)}."),
         ("The cGAN is weak.", "A small numpy model, MMD² about three times that of the VAE; synthetic rare days did not help the downstream task."),
         ("Monitoring is slow.", "The PSI/KS monitor needs a calibrated null and still takes weeks to notice a localised change."),
-        ("Environment checks.", "Docker image and GitHub Actions run on the first push (Section 6); MLflow was not installed, so the JSONL fallback logged the runs. UMAP was not used."),
+        ("Environment checks.", "Docker was not run locally (no Docker daemon); the image is built and smoke-tested in GitHub Actions, where all three jobs pass (Section 6.5). MLflow was not installed, so the JSONL fallback logged the runs. UMAP was not used."),
         ("Scope of repetition.", "Stage 3 uses five independent cities; Stages 1–2 and 4 use the primary city plus resampling and seed noise."),
     ]
     li = "".join(f"<li><b>{a}</b> {b}</li>" for a, b in items)
