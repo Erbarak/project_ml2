@@ -15,4 +15,9 @@ N_BOOT_CI = 2000     # bootstrap draws for 95% intervals (Stage 3)
 SEEDS = [BASE_SEED + i for i in range(N_SEEDS)]
 
 for _d in (RESULTS, FIGURES, MODELS, DATA):
-    _d.mkdir(parents=True, exist_ok=True)
+    try:
+        _d.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        # read-only deployment (the API container runs as a non-root user and only reads models/);
+        # the output folders are needed by the training scripts only
+        pass

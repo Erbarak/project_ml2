@@ -31,3 +31,18 @@ def test_invalid_profiles_are_rejected(bad):
 def test_far_away_profile_is_flagged_unusual(classifier):
     spike = np.zeros(24); spike[3] = 1.0              # all demand at 03:00
     assert classifier.predict(spike, spike)["unusual_profile"] is True
+
+
+def test_config_import_survives_read_only_filesystem(monkeypatch):
+    """The API container runs as a non-root user: importing the package must not need write access."""
+    import importlib
+    import pathlib
+
+    import almaty.config as cfg
+
+    def deny(self, *args, **kwargs):
+        raise PermissionError("read-only filesystem")
+
+    monkeypatch.setattr(pathlib.Path, "mkdir", deny)
+    importlib.reload(cfg)  # must not raise
+    assert cfg.MODELS.name == "models"

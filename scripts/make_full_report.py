@@ -232,7 +232,7 @@ def s0():
         ["1. Clustering &amp; dimensionality reduction", "25", "EDA; PCA + t-SNE; K-means, GMM, Ward; k by 3 criteria; 20-bootstrap ARI; profiles; null-model trap; thesis test with calibration", '<a href="#s2">§2</a>'],
         ["2. Generative models", "25", "β-VAE with β sweep, latent plot, interpolation; conditional GAN for rare days; mode-collapse test; MMD²/Fréchet; TSTR; nearest-neighbour privacy check", '<a href="#s3">§3</a>'],
         ["3. Ethics and bias", "20", "WAPE gap and poor-forecast gap with 95% bootstrap CIs; intersectional subgroup; proxy; re-weighting trade-off curve; oracle; Model Card", '<a href="#s4">§4</a>, <a href="#s5">§5</a>'],
-        ["4. MLOps", "20", "FastAPI /predict /health (+/drift/check); Pydantic; Dockerfile; 32 tests; GitHub Actions; MLflow (JSONL fallback); PSI + KS drift simulation; rollback plan", '<a href="#s6">§6</a>'],
+        ["4. MLOps", "20", f"FastAPI /predict /health (+/drift/check); Pydantic; Dockerfile; {N_TESTS} tests; GitHub Actions; MLflow (JSONL fallback); PSI + KS drift simulation; rollback plan", '<a href="#s6">§6</a>'],
         ["5. Case study &amp; essay", "10", "Boston Street Bump tied to the coverage gap; essay My project in 2030", '<a href="#s7">§7</a>, <a href="#s8">§8</a>'],
     ]
     return f"""
@@ -756,7 +756,7 @@ The model path is configurable through <code>MODEL_PATH</code>.</p>
 {shot("14_docker.png", "<i>(optional)</i> <code>docker build</code> and <code>docker run</code> of the image, then <code>/health</code> answering from the container", "start Docker Desktop; run <code>docker build -t hidden-districts .</code> and <code>docker run --rm -p 8000:8000 hidden-districts</code>")}
 <h3>6.4 Tests</h3>
 {table(["Test file", "Tests", "What is checked"], test_rows, "The pytest suite (<code>tests/</code>).")}
-{shot("04_pytest.png", "<code>pytest -v</code>: 32 passed", "in the repository folder run <code>pytest -v</code> and capture the end of the output")}
+{shot("04_pytest.png", f"<code>pytest -v</code>: {N_TESTS} passed", "in the repository folder run <code>pytest -v</code> and capture the end of the output")}
 {shot("05_ruff.png", "<code>ruff check .</code>: All checks passed", "run <code>ruff check .</code> and capture the output")}
 <h3>6.5 Continuous integration (GitHub Actions)</h3>
 {table(["Job", "Steps", "Depends on"], [
@@ -941,7 +941,7 @@ pip install -r requirements.txt
 python scripts/run_all.py              # export data, stages 1-4 (about 6 min on 2 cores)
 python scripts/make_eda_figures.py
 python scripts/make_full_report.py     # this report (HTML + PDF)
-pytest -v                              # 32 tests
+pytest -v                              # all tests
 ruff check ."""
 
 
@@ -1024,7 +1024,7 @@ def appA():
 
 
 def appB():
-    tree = """almaty-hidden-districts/
+    tree = f"""almaty-hidden-districts/
 ├── api/main.py                 FastAPI service (/predict, /health, /drift/check)
 ├── src/almaty/                 library code
 │   ├── synth.py                synthetic city generator
@@ -1038,7 +1038,7 @@ def appB():
 │   └── tracking.py             MLflow / JSONL logging
 ├── scripts/                    run_stage1..4.py, run_all.py, make_eda_figures.py, make_full_report.py
 ├── notebooks/                  walkthrough.ipynb, dataset_overview.ipynb
-├── tests/                      32 pytest tests
+├── tests/                      {N_TESTS} pytest tests
 ├── data/                       zones.csv, days.csv, demand_hourly.csv.gz
 ├── models/                     mobility_clusters.joblib, drift_thresholds.joblib
 ├── reports/                    full_report.pdf, model_card.*, figures/, results/, screenshots/

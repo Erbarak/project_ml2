@@ -49,7 +49,7 @@ finite differences in `tests/test_nn.py`.
 | 2 | mode-collapse test, quality metric, TSTR, NN privacy | `gen_metrics.py` (precision/recall/diversity, MMD, Frechet, `nn_privacy`) |
 | 3 | 2 fairness metrics with 95% bootstrap CIs, intersectional group, proxy, mitigation + trade-off, Model Card | `fairness.py`, `scripts/run_stage3.py`, `reports/model_card.*` |
 | 4 | FastAPI `/predict` `/health`, Pydantic | `api/main.py`, `src/almaty/serving.py` |
-| 4 | Dockerfile, >= 5 pytest tests, GitHub Actions, MLflow, drift (PSI + KS), rollback | `Dockerfile`, `tests/` (32 tests), `.github/workflows/ci.yml`, `tracking.py`, `drift.py` + `scripts/run_stage4.py`, section below |
+| 4 | Dockerfile, >= 5 pytest tests, GitHub Actions, MLflow, drift (PSI + KS), rollback | `Dockerfile`, `tests/` (33 tests), `.github/workflows/ci.yml`, `tracking.py`, `drift.py` + `scripts/run_stage4.py`, section below |
 | 5 | case study (Boston Street Bump) and essay *My project in 2030* | report, section 6 |
 
 Randomness: all seeds derive from `src/almaty/config.py` (`BASE_SEED = 42`); results that depend on randomness are
@@ -102,7 +102,7 @@ Keep the failed model and the input window for analysis; do not delete them.
 | Item | Status when this repository was written |
 |---|---|
 | `make all` (stages 1-4, report) | run end to end; all numbers in the PDFs come from the produced JSON files |
-| `pytest` | **32 passed** (including the 3 FastAPI tests), Python 3.10, Windows |
+| `pytest` | **33 passed** (including the 3 FastAPI tests), Python 3.10 on Windows and Python 3.12 on Ubuntu in GitHub Actions |
 | `docker build` and the container smoke test | **not executed** (no Docker daemon was available); the Dockerfile and the CI job are written but untested |
 | `ruff check .` | run locally; all checks passed (code, tests, scripts and notebooks) |
 | GitHub Actions (`ruff`, `pytest`, build) | **not executed** (needs a push) |
