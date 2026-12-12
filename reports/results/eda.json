@@ -1,0 +1,44 @@
+{
+  "n_rows_hourly": 465696,
+  "trips_total": 9174508,
+  "observed_over_expected": 0.999802856201529,
+  "daily_by_tercile": {
+    "low income": 391.4047619047619,
+    "middle income": 508.8968253968254,
+    "high income": 459.42063492063494
+  },
+  "peak_weekday_hour": 18,
+  "peak_weekday_value": 34.21512902681734,
+  "true_types": {
+    "dormitory": {
+      "n": 86,
+      "median_income": 274.7697,
+      "mean_metro_km": 4.090124418604651,
+      "mean_elevation_m": 1104.4911860465115
+    },
+    "leisure": {
+      "n": 25,
+      "median_income": 455.2153,
+      "mean_metro_km": 7.35274,
+      "mean_elevation_m": 1580.259724
+    },
+    "business": {
+      "n": 20,
+      "median_income": 270.7175,
+      "mean_metro_km": 2.2293849999999997,
+      "mean_elevation_m": 987.095415
+    },
+    "nightlife": {
+      "n": 16,
+      "median_income": 285.2611,
+      "mean_metro_km": 1.70330625,
+      "mean_elevation_m": 1082.15639375
+    },
+    "transit_hub": {
+      "n": 7,
+      "median_income": 192.9884,
+      "mean_metro_km": 3.239514285714286,
+      "mean_elevation_m": 790.8843857142857
+    }
+  }
+}
