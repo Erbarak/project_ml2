@@ -1,0 +1,7 @@
+# normalise text files; never touch line endings inside binary artefacts
+* text=auto
+*.pdf binary
+*.png binary
+*.jpg binary
+*.joblib binary
+*.gz binary
